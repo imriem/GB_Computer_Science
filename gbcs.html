@@ -411,7 +411,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-bet
 </footer>
 
 <style>
-.tour{position:fixed;inset:0;z-index:100;display:none;pointer-events:none}.tcard{pointer-events:auto}
+.tour{position:fixed;inset:0;z-index:100;display:none;pointer-events:none}.tcard{pointer-events:auto;max-height:calc(100vh - 24px);overflow-y:auto}
 .tour.on{display:block}
 .hole{position:fixed;border-radius:16px;box-shadow:0 0 0 9999px rgba(8,12,18,.62);transition:all .35s ease;pointer-events:none;outline:4px solid var(--amber)}
 .tcard{position:fixed;width:min(450px,calc(100vw - 24px));background:var(--bg);color:var(--ink);border-radius:18px;padding:20px 22px 16px;box-shadow:0 18px 50px rgba(0,0,0,.35);transition:top .35s ease,left .35s ease}
@@ -431,6 +431,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-bet
 .tour.menu .hole{outline:0;width:0!important;height:0!important;top:50%!important;left:50%!important}
 .opt{display:block;width:100%;text-align:left;border:2px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:14px;padding:12px 16px;margin:0 0 10px;min-height:44px}
 .opt:hover{border-color:var(--ink)}.opt b{display:block;font-size:17px}.opt span{color:var(--mute);font-size:15px}
+.autochk{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;margin:2px 0 10px;border-radius:12px;background:var(--bg2);cursor:pointer}.autochk input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--blue)}.autochk span{font-weight:700}.autochk small{display:block;font-weight:400;color:var(--mute);font-size:14px}
 .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
 .cbtn{display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 12px;border-radius:12px;border:2px solid var(--rule);background:var(--bg);color:var(--ink);font-weight:700;text-align:left;font-size:15px}
 .cbtn:hover{border-color:var(--c)}.cbtn i{flex:none;width:14px;height:14px;border-radius:50%;border:4px solid var(--c)}
@@ -656,24 +657,31 @@ function startTour(kind,id){
  stopAuto();T=kind==="course"?TOURS.course(id):TOURS[kind]();
  tl.innerHTML=`<div class="fillLine" id="fl"></div>`+T.map(()=>"<span><i></i></span>").join("");
  tour.classList.remove("menu");step(0);
+ if(autoWanted)startAuto();
 }
+let autoWanted=false;
+const AUTO=()=>`<label class="autochk"><input type="checkbox" id="autoChk" ${autoWanted?"checked":""}><span>Play automatically<small>Each stop advances every 9 seconds. Pause any time.</small></span></label>`;
 const MENU=`<p style="color:var(--mute)">Choose the tour that fits what you need.</p>
  <button class="opt" type="button" data-k="pick"><b>Explore one course</b><span>Just the course your student is taking or considering</span></button>
  <button class="opt" type="button" data-k="overview"><b>Overview of the whole program</b><span>The pathway, every course, college credit, and policies · about 3 minutes</span></button>
  <button class="opt" type="button" data-k="choose"><b>Help me choose a course</b><span>For students still exploring their options</span></button>`;
+const SKIP=`<button class="tx" type="button" data-k="skip">No thanks, I'll explore on my own</button>`;
 function showMenu(sub){
  stopAuto();tour.classList.add("menu");
  if(sub==="pick"){document.getElementById("tTitle").textContent="Which Course?";
-  menu.innerHTML=`<div class="cgrid">${C.map(c=>`<button class="cbtn" type="button" data-c="${c.id}" style="--c:${c.c}"><i></i>${esc(c.short)}</button>`).join("")}</div><button class="tx" type="button" data-k="menu">Back to tour options</button>`}
- else{document.getElementById("tTitle").textContent="Take a Guided Tour";menu.innerHTML=MENU}
+  menu.innerHTML=`<div class="cgrid">${C.map(c=>`<button class="cbtn" type="button" data-c="${c.id}" style="--c:${c.c}"><i></i>${esc(c.short)}</button>`).join("")}</div>${AUTO()}<button class="tx" type="button" data-k="menu">Back to tour options</button>`}
+ else if(sub==="welcome"){document.getElementById("tTitle").textContent="Welcome! Want a Quick Tour?";menu.innerHTML=MENU.replace("Choose the tour that fits what you need.","This site replaces Back to School Night. Pick a tour and we'll walk you through it.")+AUTO()+SKIP}
+ else{document.getElementById("tTitle").textContent="Take a Guided Tour";menu.innerHTML=MENU+AUTO()}
  setTimeout(()=>{place();const f=menu.querySelector("button");f&&f.focus()},20);
 }
+menu.addEventListener("change",e=>{if(e.target.id==="autoChk")autoWanted=e.target.checked});
 menu.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.k==="skip")return closeTour();
  if(b.dataset.c)return startTour("course",b.dataset.c);
  const k=b.dataset.k;if(k==="pick")showMenu("pick");else if(k==="menu")showMenu();else startTour(k)});
 const stopAuto=()=>{clearInterval(timer);timer=null;document.getElementById("tPlay").textContent="Autoplay";const a=document.getElementById("autoBar");a.style.transition="none";a.style.width="0"};
 const kick=()=>{const a=document.getElementById("autoBar");a.style.transition="none";a.style.width="0";void a.offsetWidth;a.style.transition="width 9s linear";a.style.width="100%"};
-function openTour(kind,id){if(!tour.classList.contains("on"))lastFocus=document.activeElement;tour.classList.add("on");document.documentElement.style.scrollBehavior="auto";kind?startTour(kind,id):showMenu()}
+function openTour(kind,id,sub){if(!tour.classList.contains("on"))lastFocus=document.activeElement;tour.classList.add("on");document.documentElement.style.scrollBehavior="auto";kind?startTour(kind,id):showMenu(sub)}
 function closeTour(){stopAuto();tour.classList.remove("on","menu");document.documentElement.style.scrollBehavior="";lastFocus&&lastFocus.focus&&lastFocus.focus()}
 document.getElementById("tourBtn").onclick=()=>openTour();
 document.querySelectorAll("[data-tour]").forEach(b=>b.onclick=()=>openTour());
@@ -682,7 +690,12 @@ document.getElementById("tNext").onclick=()=>{if(timer)stopAuto();ti===T.length-
 document.getElementById("tBack").onclick=()=>{if(timer)stopAuto();step(ti-1)};
 document.getElementById("tExit").onclick=closeTour;
 document.getElementById("tMenuBtn").onclick=()=>showMenu();
-document.getElementById("tPlay").onclick=()=>{if(timer){stopAuto();return}document.getElementById("tPlay").textContent="Pause";kick();timer=setInterval(()=>{if(ti>=T.length-1){stopAuto();return}step(ti+1);kick()},9000)};
+function startAuto(){stopAuto();document.getElementById("tPlay").textContent="Pause";kick();timer=setInterval(()=>{if(ti>=T.length-1){stopAuto();return}step(ti+1);kick()},9000)}
+document.getElementById("tPlay").onclick=()=>{if(timer){stopAuto();return}startAuto()};
+/* welcome prompt: first visit in this browser, or any visit with #tour in the address */
+{let seen=false;try{seen=localStorage.getItem("gbcs-welcomed")==="1"}catch(e){}
+ const force=location.hash==="#tour";
+ if(!seen||force)setTimeout(()=>{if(!tour.classList.contains("on")){openTour(null,null,"welcome");try{localStorage.setItem("gbcs-welcomed","1")}catch(e){}}},900)}
 addEventListener("keydown",e=>{if(!tour.classList.contains("on"))return;if(e.key==="Escape")closeTour();
  const inMenu=tour.classList.contains("menu"),typing=e.target.matches&&e.target.matches("input");
  if(!inMenu&&!typing&&e.key==="ArrowRight"){e.preventDefault();document.getElementById("tNext").click()}
