@@ -50,7 +50,7 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:76px;scroll-behavior:smooth}
    <span>GBHS Computer Science</span>
   </a>
   <nav class="nav" aria-label="Sections">
-   <a href="#pathway">Pathway</a><a href="#courses">Courses</a><a href="#finder">Course finder</a><a href="#college">College credit</a><a href="#ap">AP exams</a><a href="#policies">Policies</a><a href="#families">Families</a><a href="#faq">FAQ</a>
+   <a href="#pathway">Pathway</a><a href="#courses">Courses</a><a href="#college">College credit</a><a href="#ap">AP exams</a><a href="#policies">Policies</a><a href="#families">Families</a><a href="#faq">FAQ</a><a href="#finder">Course finder</a>
   </nav>
   <button class="btn" id="tourBtn" type="button">Take the tour</button>
  </div>
@@ -146,16 +146,16 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:76px;scroll-behavior:smooth}
 </style>
 <section class="band alt" id="pathway-rules">
  <div class="wrap">
-  <h2>How the pathway works</h2>
+  <h2>How the Pathway Works</h2>
   <p class="lede">Granite Bay's Computer Science CTE pathway is three courses taken in sequence. Students who finish all three are recognized as pathway completers.</p>
   <div class="rules">
-   <div class="rule"><h3>The pathway: take these in sequence</h3>
+   <div class="rule"><h3>The Pathway: Take These in Sequence</h3>
     <ol class="pw">
      <li><span class="pill" style="background:var(--blue)">1st · AP CS Principles (Python)</span><ul><li>3rd-year science lab credit</li><li>Dual enrollment with Sacramento State (CSC 10)</li></ul></li>
      <li><span class="pill" style="background:var(--red)">2nd · AP CS A (Java)</span><ul><li>4th-year math credit</li><li>Dual enrollment with Sacramento State (CSC 15)</li></ul></li>
      <li><span class="pill" style="background:var(--amber);color:#1a1200">3rd · IB CS SL (Software Project Development)</span><ul><li>IB Science credit</li><li>Students spend the semester developing a software project that meets a client's or audience's needs, or solves a real-world problem</li></ul></li>
     </ol></div>
-   <div class="rule" style="border-left-color:var(--violet)"><h3>Outside the pathway</h3><p>These courses stand on their own and don't count toward pathway completion.</p>
+   <div class="rule" style="border-left-color:var(--violet)"><h3>Outside the Pathway</h3><p>These courses stand on their own and don't count toward pathway completion.</p>
     <ol class="pw">
      <li><span class="pill" style="background:var(--green)">Exploring CS</span><ul><li>Grades 9–11 · hands-on intro to web design, JavaScript, and robotics</li></ul></li>
      <li><span class="pill" style="background:var(--violet)">AP Networking · new in 2027–28</span><ul><li>Grades 9–12 · build, secure, and fix real networks</li><li>Prepares for the AP exam and Cisco and CompTIA certifications</li></ul></li>
@@ -176,6 +176,7 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:76px;scroll-behavior:smooth}
 .panel{border:1px solid var(--rule);border-top:8px solid var(--c);background:var(--bg);border-radius:0 0 18px 18px;padding:clamp(20px,3vw,36px)}
 .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin:18px 0 24px}
 .meta div{background:var(--bg);padding:12px 14px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px;align-items:start}.pair .box{margin-top:0}
 .phead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
 .meta dt{font-size:13px;color:var(--mute);font-weight:600}.meta dd{margin:2px 0 0;font-weight:700}
 .cols{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(20px,4vw,48px)}
@@ -203,6 +204,167 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:76px;scroll-behavior:smooth}
  </div>
 </section>
 
+
+<style>
+.steps{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
+.steps::before{content:"";position:absolute;left:22px;right:22px;top:21px;height:8px;background:var(--red);border-radius:4px}
+.steps li{position:relative;padding:0 18px 0 0}
+.steps .n{position:relative;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--station);border:6px solid var(--red);font-weight:800;font-size:18px;margin-bottom:12px}
+.steps h3{font-size:18px}.steps p{margin:0;color:var(--mute);font-size:15.5px}
+.de{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:32px}
+.de div{background:var(--bg);border:2px solid var(--rule);border-radius:14px;padding:18px 20px}
+.de b{font-size:22px;font-weight:800;display:block}
+@media(max-width:820px){.steps{grid-template-columns:1fr;gap:18px}.steps::before{left:21px;right:auto;top:20px;bottom:20px;width:8px;height:auto}.steps li{padding-left:70px}.steps .n{position:absolute;left:0;top:0}.de{grid-template-columns:1fr}}
+</style>
+<section class="band alt" id="college">
+ <div class="wrap">
+  <h2>Earn College Units with Sacramento State</h2>
+  <p class="lede">Through Sac State's ACE dual enrollment program, the two AP courses double as college courses. Students who finish with a B or better can earn 3 Sacramento State units for each.</p>
+  <div class="de">
+   <div><span class="pill" style="background:var(--blue)">AP CS Principles</span><b style="margin-top:10px">CSC 10 · Introduction to Programming Logic</b><span style="color:var(--mute)">3 Sac State units</span></div>
+   <div><span class="pill" style="background:var(--red)">AP CS A</span><b style="margin-top:10px">CSC 15 · Programming Concepts and Methodology I</b><span style="color:var(--mute)">3 Sac State units</span></div>
+  </div>
+  <ol class="steps">
+   <li><div class="n">1</div><h3>Be Eligible</h3><p>Be a sophomore, junior, or senior enrolled in AP CSP or AP CSA.</p></li>
+   <li><div class="n">2</div><h3>Apply Online</h3><p>Submit the Cal State Apply application, then the ACE application linked on Canvas.</p></li>
+   <li><div class="n">3</div><h3>Pay the Fee</h3><p>Once accepted, pay Sac State's $45 registration fee by check or online.</p></li>
+   <li><div class="n">4</div><h3>Earn a B or Better</h3><p>Finish the GBHS course with a B or higher to receive the 3 units.</p></li>
+  </ol>
+  <p style="margin-top:24px;color:var(--mute)">Missed the window? Students can sometimes register in a later year. Email Mr. Imrie to ask. Exploring CS, IB Computer Science, AP Networking, and Info Tech Essentials are not dual-enrollment courses at this time.</p>
+ </div>
+</section>
+
+<style>
+.apgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
+.yr{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3.4em;align-items:center;gap:10px;margin:8px 0;font-size:15px}
+.yr .trk{position:relative;height:22px;background:var(--bg2);border-radius:4px;overflow:hidden}
+.yr .p{position:absolute;inset:0 auto 0 0;background:var(--c);opacity:.35}
+.yr .q{position:absolute;inset:0 auto 0 0;background:var(--c)}
+.yr b{text-align:right}
+.cmp{font-size:14.5px;color:var(--mute);margin:10px 0 0;padding:10px 12px;border-left:4px solid var(--c);background:var(--bg2)}
+.key{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--mute);margin:6px 0 14px}
+.key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.fmt{width:100%;border-collapse:collapse;font-size:15.5px;margin-top:16px}
+.fmt td,.fmt th{text-align:left;padding:9px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+.fmt th{font-size:14px;color:var(--mute);font-weight:600}
+.fmt td:last-child{text-align:right;font-weight:800;white-space:nowrap}
+@media(max-width:820px){.apgrid{grid-template-columns:1fr}}
+</style>
+<section class="band" id="ap">
+ <div class="wrap">
+  <h2>AP Exams and GBHS Results</h2>
+  <p class="lede">AP CS Principles and AP CS A each end with a fully digital College Board exam in May, taken in the Bluebook app. AP Networking gives its first exam in May 2028; see its course page for details. Strong results here are a team effort: steady practice all year adds up.</p>
+  <div class="apgrid" id="apgrid"></div>
+  <p style="margin-top:20px;font-size:15px;color:var(--mute)">Pass means a score of 3 or higher. Exam format from College Board for the current year; check the College Board course pages for exam dates and any changes. GBHS AP registration, dates, and payment are handled through the school's AP office.</p>
+ </div>
+</section>
+
+<style>
+.pol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pol>div{background:var(--bg);border:2px solid var(--rule);border-radius:14px;padding:18px 20px}
+.pol p,.pol ul{margin:0;color:var(--mute);font-size:15.5px}.pol ul{padding-left:18px}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));text-align:center;border-radius:10px;overflow:hidden;margin-top:6px}
+.scale div{padding:10px 2px;font-size:13px;font-weight:600;background:var(--bg2)}
+.scale b{display:block;font-size:22px;font-weight:800}
+.ai{width:100%;border-collapse:collapse;margin-top:10px;font-size:15.5px}
+.ai th,.ai td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}
+.ai th{font-size:16px}
+.ai .ok{color:var(--green)}.ai .no{color:var(--red)}
+.values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.values div{border-top:6px solid var(--blue);padding:12px 14px 14px;background:var(--bg)}
+.values p{margin:0;color:var(--mute);font-size:15.5px}
+.wide{grid-column:span 3}
+@media(max-width:900px){.pol{grid-template-columns:repeat(2,minmax(0,1fr))}.wide{grid-column:span 2}}
+@media(max-width:620px){.pol,.values{grid-template-columns:1fr}.wide{grid-column:auto}}
+</style>
+<section class="band alt" id="policies">
+ <div class="wrap">
+  <h2>Class Policies, All Courses</h2>
+  <p class="lede">These expectations are shared across Mr. Imrie's classes. Course-specific details are in the Course Explorer above.</p>
+  <div class="pol">
+   <div><h3>Grading Scale</h3><div class="scale"><div><b>A</b>90–100</div><div><b>B</b>80–89</div><div><b>C</b>70–79</div><div><b>D</b>60–69</div><div><b>F</b>0–59</div></div><p style="margin-top:10px">Canvas has the most current grades. They sync to Aeries regularly.</p></div>
+   <div><h3>Retakes and Corrections</h3><ul><li>Allowed on most, but not all, assessments.</li><li>Must have completed at least 70% of the assigned practice.</li><li>Scored above 70%: submit corrections. Below 70%: retake.</li><li>Earn half credit per question, up to a 10% grade increase.</li></ul></div>
+   <div><h3>Late Work</h3><ul><li>Projects lose 10% per day late.</li><li>Late practice, classwork, or homework is not accepted.</li><li>Mr. Imrie may adjust the policy for individual situations.</li></ul></div>
+   <div><h3>Absences</h3><ul><li>Check Canvas to see what was missed.</li><li>Absent students get full opportunity to make up work for full credit, within a timeframe set with the teacher.</li><li>For planned absences, tell Mr. Imrie in advance.</li></ul></div>
+   <div><h3>Phones and Passes</h3><ul><li>Phones are off or silenced and out of sight during instruction unless Mr. Imrie gives permission (Board Policy 5131.8). Students may be asked to put phones in the phone caddy.</li><li>Leaving class requires a Minga digital pass, one student at a time. Vending machines are not a reason to leave. Phones should not be taken with students during class.</li></ul></div>
+   <div><h3>Academic Honesty</h3><ul><li>Submitted work must be your own.</li><li>When getting help, you may show your work to others, but you may not view theirs.</li><li>No collaboration on quizzes, tests, or individual performance tasks.</li><li>Canvas assessments use a locked-down browser.</li></ul></div>
+   <div class="wide"><h3>Using AI Tools</h3>
+    <div class="scroll"><table class="ai"><thead><tr><th class="ok">Green light: acceptable</th><th class="no">Red light: not acceptable</th></tr></thead><tbody>
+     <tr><td>Brainstorming topic ideas or outlines, with teacher approval</td><td>Copying and pasting AI-generated text or code into assignments</td></tr>
+     <tr><td>Asking AI to explain a hard concept, like a personal tutor</td><td>Using AI during quizzes, exams, or assessments without permission</td></tr>
+     <tr><td>Reviewing AI feedback to proofread your own original writing</td><td>Submitting work written in whole or part by AI as your own</td></tr>
+    </tbody></table></div>
+    <p style="margin-top:12px"><b style="color:var(--ink)">Rule of thumb:</b> if AI produces the final content for you, it's an academic honesty violation. If AI helps you learn so you can create your own work, it's an acceptable support tool when the teacher permits it.</p>
+   </div>
+  </div>
+  <h3 style="margin-top:36px">Be GB: Our Classroom Values</h3>
+  <div class="values">
+   <div><h3>Respect</h3><p>Respect ourselves, others, and our shared space. Arrive on time, prepared, and ready to engage.</p></div>
+   <div style="border-color:var(--green)"><h3>Integrity</h3><p>Act with honesty, empathy, humility, and perseverance in all work and interactions.</p></div>
+   <div style="border-color:var(--amber)"><h3>Kindness</h3><p>Keep the room inclusive, friendly, and open-minded so every student's voice is valued.</p></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.fam{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,48px);align-items:start}
+.check{list-style:none;padding:0;margin:0}
+.check li{border-bottom:1px solid var(--rule)}
+.check label{display:flex;gap:14px;align-items:flex-start;padding:14px 4px;cursor:pointer}
+.check input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--green);flex:none}
+.check small{display:block;color:var(--mute);font-size:14.5px}
+.check a{font-weight:600}
+.prog{display:flex;align-items:center;gap:12px;margin:0 0 6px;font-weight:700}
+.prog .trk{flex:1;height:10px;border-radius:5px;background:var(--bg2);overflow:hidden}
+.prog .fill{height:100%;width:0;background:var(--green);transition:width .3s}
+.contact{background:var(--ink);color:var(--bg);border-radius:18px;padding:24px}
+.contact h3{font-size:26px}
+.contact p{margin:0 0 12px}
+.contact a{color:inherit;font-weight:700}
+.contact .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.copy{min-height:36px;padding:4px 12px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;font-weight:700;font-size:14px}
+.help{margin-top:16px;border-top:1px solid color-mix(in srgb,var(--bg) 30%,transparent);padding-top:14px}
+@media(max-width:820px){.fam{grid-template-columns:1fr}}
+</style>
+<section class="band" id="families">
+ <div class="wrap">
+  <h2>For Families: Getting Set Up</h2>
+  <p class="lede">Work through this checklist with your student during the first week. Your checkmarks are saved in this browser.</p>
+  <div class="fam">
+   <div>
+    <div class="prog"><span id="progTxt">0 of 7 done</span><div class="trk"><div class="fill" id="progFill"></div></div></div>
+    <ul class="check" id="checklist"></ul>
+   </div>
+   <aside class="contact" id="contact">
+    <h3>Contact Mr. Imrie</h3>
+    <p class="row">Email: <a href="mailto:mimrie@rjuhsd.us">mimrie@rjuhsd.us</a> <button class="copy" type="button" data-copy="mimrie@rjuhsd.us">Copy</button></p>
+    <p>Phone: (916) 786-8676 ext. 5513</p>
+    <p>Room 513, Granite Bay High School</p>
+    <div class="help">
+     <p><b>Getting Extra Help</b></p>
+     <p>Help is built into every class period. Students who need more should come to Grizz Time on Wednesdays, or email to set up a time before school, after school, or at lunch.</p>
+    </div>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<style>
+.faq{max-width:860px}
+.faq details{border-bottom:1px solid var(--rule)}
+.faq summary{cursor:pointer;padding:16px 36px 16px 0;font-weight:700;font-size:18px;list-style:none;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:26px;font-weight:600;color:var(--mute)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0 0 18px;color:var(--mute)}
+</style>
+<section class="band alt" id="faq">
+ <div class="wrap">
+  <h2>Questions Families Ask</h2>
+  <div class="faq" id="faqList"></div>
+ </div>
+</section>
+
 <style>
 .finder{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:start}
 fieldset{border:0;padding:0;margin:0 0 18px}
@@ -221,178 +383,18 @@ legend{font-weight:700;margin-bottom:8px}
 .empty{color:var(--mute)}
 @media(max-width:760px){.finder{grid-template-columns:1fr}}
 </style>
-<section class="band alt" id="finder">
+<section class="band" id="finder">
  <div class="wrap">
-  <h2>Which course is right for you?</h2>
+  <h2>Which Course Is Right for You?</h2>
   <p class="lede">Answer three quick questions to see where to start.</p>
   <div class="finder">
    <form id="finderForm" onsubmit="return false">
-    <fieldset><legend>Grade next year</legend><div class="chips" id="fGrade"></div></fieldset>
-    <fieldset><legend>Coding experience</legend><div class="chips" id="fExp"></div></fieldset>
-    <fieldset><legend>What sounds most fun?</legend><div class="chips" id="fGoal"></div></fieldset>
+    <fieldset><legend>Grade Next Year</legend><div class="chips" id="fGrade"></div></fieldset>
+    <fieldset><legend>Coding Experience</legend><div class="chips" id="fExp"></div></fieldset>
+    <fieldset><legend>What Sounds Most Fun?</legend><div class="chips" id="fGoal"></div></fieldset>
    </form>
    <div class="result" id="finderOut" aria-live="polite"><p class="empty">Pick an answer for each question and a recommendation shows up here.</p></div>
   </div>
- </div>
-</section>
-
-<style>
-.steps{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
-.steps::before{content:"";position:absolute;left:22px;right:22px;top:21px;height:8px;background:var(--red);border-radius:4px}
-.steps li{position:relative;padding:0 18px 0 0}
-.steps .n{position:relative;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--station);border:6px solid var(--red);font-weight:800;font-size:18px;margin-bottom:12px}
-.steps h3{font-size:18px}.steps p{margin:0;color:var(--mute);font-size:15.5px}
-.de{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:32px}
-.de div{border:2px solid var(--rule);border-radius:14px;padding:18px 20px}
-.de b{font-size:22px;font-weight:800;display:block}
-@media(max-width:820px){.steps{grid-template-columns:1fr;gap:18px}.steps::before{left:21px;right:auto;top:20px;bottom:20px;width:8px;height:auto}.steps li{padding-left:70px}.steps .n{position:absolute;left:0;top:0}.de{grid-template-columns:1fr}}
-</style>
-<section class="band" id="college">
- <div class="wrap">
-  <h2>Earn college units with Sacramento State</h2>
-  <p class="lede">Through Sac State's ACE dual enrollment program, the two AP courses double as college courses. Students who finish with a B or better can earn 3 Sacramento State units for each.</p>
-  <div class="de">
-   <div><span class="pill" style="background:var(--blue)">AP CS Principles</span><b style="margin-top:10px">CSC 10 · Introduction to Programming Logic</b><span style="color:var(--mute)">3 Sac State units</span></div>
-   <div><span class="pill" style="background:var(--red)">AP CS A</span><b style="margin-top:10px">CSC 15 · Programming Concepts and Methodology I</b><span style="color:var(--mute)">3 Sac State units</span></div>
-  </div>
-  <ol class="steps">
-   <li><div class="n">1</div><h3>Be eligible</h3><p>Be a sophomore, junior, or senior enrolled in AP CSP or AP CSA.</p></li>
-   <li><div class="n">2</div><h3>Apply online</h3><p>Submit the Cal State Apply application, then the ACE application linked on Canvas.</p></li>
-   <li><div class="n">3</div><h3>Pay the fee</h3><p>Once accepted, pay Sac State's $45 registration fee by check or online.</p></li>
-   <li><div class="n">4</div><h3>Earn a B or better</h3><p>Finish the GBHS course with a B or higher to receive the 3 units.</p></li>
-  </ol>
-  <p style="margin-top:24px;color:var(--mute)">Missed the window? Students can sometimes register in a later year. Email Mr. Imrie to ask. Exploring CS, IB Computer Science, AP Networking, and Info Tech Essentials are not dual-enrollment courses at this time.</p>
- </div>
-</section>
-
-<style>
-.apgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
-.yr{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3.4em;align-items:center;gap:10px;margin:8px 0;font-size:15px}
-.yr .trk{position:relative;height:22px;background:var(--bg);border-radius:4px;overflow:hidden}
-.yr .p{position:absolute;inset:0 auto 0 0;background:var(--c);opacity:.35}
-.yr .q{position:absolute;inset:0 auto 0 0;background:var(--c)}
-.yr b{text-align:right}
-.cmp{font-size:14.5px;color:var(--mute);margin:10px 0 0;padding:10px 12px;border-left:4px solid var(--c);background:var(--bg)}
-.key{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--mute);margin:6px 0 14px}
-.key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
-.fmt{width:100%;border-collapse:collapse;font-size:15.5px;margin-top:16px}
-.fmt td,.fmt th{text-align:left;padding:9px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
-.fmt th{font-size:14px;color:var(--mute);font-weight:600}
-.fmt td:last-child{text-align:right;font-weight:800;white-space:nowrap}
-@media(max-width:820px){.apgrid{grid-template-columns:1fr}}
-</style>
-<section class="band alt" id="ap">
- <div class="wrap">
-  <h2>AP exams and GBHS results</h2>
-  <p class="lede">AP CS Principles and AP CS A each end with a fully digital College Board exam in May, taken in the Bluebook app. AP Networking gives its first exam in May 2028; see its course page for details. Strong results here are a team effort: steady practice all year adds up.</p>
-  <div class="apgrid" id="apgrid"></div>
-  <p style="margin-top:20px;font-size:15px;color:var(--mute)">Pass means a score of 3 or higher. Exam format from College Board for the current year; check the College Board course pages for exam dates and any changes. GBHS AP registration, dates, and payment are handled through the school's AP office.</p>
- </div>
-</section>
-
-<style>
-.pol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.pol>div{border:2px solid var(--rule);border-radius:14px;padding:18px 20px}
-.pol p,.pol ul{margin:0;color:var(--mute);font-size:15.5px}.pol ul{padding-left:18px}
-.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));text-align:center;border-radius:10px;overflow:hidden;margin-top:6px}
-.scale div{padding:10px 2px;font-size:13px;font-weight:600;background:var(--bg2)}
-.scale b{display:block;font-size:22px;font-weight:800}
-.ai{width:100%;border-collapse:collapse;margin-top:10px;font-size:15.5px}
-.ai th,.ai td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}
-.ai th{font-size:16px}
-.ai .ok{color:var(--green)}.ai .no{color:var(--red)}
-.values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
-.values div{border-top:6px solid var(--blue);padding-top:12px}
-.values p{margin:0;color:var(--mute);font-size:15.5px}
-.wide{grid-column:span 3}
-@media(max-width:900px){.pol{grid-template-columns:repeat(2,minmax(0,1fr))}.wide{grid-column:span 2}}
-@media(max-width:620px){.pol,.values{grid-template-columns:1fr}.wide{grid-column:auto}}
-</style>
-<section class="band" id="policies">
- <div class="wrap">
-  <h2>Class policies, all courses</h2>
-  <p class="lede">These expectations are shared across Mr. Imrie's classes. Course-specific details are in the Course Explorer above.</p>
-  <div class="pol">
-   <div><h3>Grading scale</h3><div class="scale"><div><b>A</b>90–100</div><div><b>B</b>80–89</div><div><b>C</b>70–79</div><div><b>D</b>60–69</div><div><b>F</b>0–59</div></div><p style="margin-top:10px">Canvas has the most current grades. They sync to Aeries regularly.</p></div>
-   <div><h3>Retakes and corrections</h3><ul><li>Allowed on most, but not all, assessments.</li><li>Must have completed at least 70% of the assigned practice.</li><li>Scored above 70%: submit corrections. Below 70%: retake.</li><li>Earn half credit per question, up to a 10% grade increase.</li></ul></div>
-   <div><h3>Late work</h3><ul><li>Projects lose 10% per day late.</li><li>Late practice, classwork, or homework is not accepted.</li><li>Mr. Imrie may adjust the policy for individual situations.</li></ul></div>
-   <div><h3>Absences</h3><ul><li>Check Canvas to see what was missed.</li><li>Absent students get full opportunity to make up work for full credit, within a timeframe set with the teacher.</li><li>For planned absences, tell Mr. Imrie in advance.</li></ul></div>
-   <div><h3>Phones and passes</h3><ul><li>Phones are off or silenced and out of sight during instruction unless Mr. Imrie gives permission (Board Policy 5131.8). Students may be asked to put phones in the phone caddy.</li><li>Leaving class requires a Minga digital pass, one student at a time. Vending machines are not a reason to leave. Phones should not be taken with students during class.</li></ul></div>
-   <div><h3>Academic honesty</h3><ul><li>Submitted work must be your own.</li><li>When getting help, you may show your work to others, but you may not view theirs.</li><li>No collaboration on quizzes, tests, or individual performance tasks.</li><li>Canvas assessments use a locked-down browser.</li></ul></div>
-   <div class="wide"><h3>Using AI tools</h3>
-    <div class="scroll"><table class="ai"><thead><tr><th class="ok">Green light: acceptable</th><th class="no">Red light: not acceptable</th></tr></thead><tbody>
-     <tr><td>Brainstorming topic ideas or outlines, with teacher approval</td><td>Copying and pasting AI-generated text or code into assignments</td></tr>
-     <tr><td>Asking AI to explain a hard concept, like a personal tutor</td><td>Using AI during quizzes, exams, or assessments without permission</td></tr>
-     <tr><td>Reviewing AI feedback to proofread your own original writing</td><td>Submitting work written in whole or part by AI as your own</td></tr>
-    </tbody></table></div>
-    <p style="margin-top:12px"><b style="color:var(--ink)">Rule of thumb:</b> if AI produces the final content for you, it's an academic honesty violation. If AI helps you learn so you can create your own work, it's an acceptable support tool when the teacher permits it.</p>
-   </div>
-  </div>
-  <h3 style="margin-top:36px">Be GB: our classroom values</h3>
-  <div class="values">
-   <div><h3>Respect</h3><p>Respect ourselves, others, and our shared space. Arrive on time, prepared, and ready to engage.</p></div>
-   <div style="border-color:var(--green)"><h3>Integrity</h3><p>Act with honesty, empathy, humility, and perseverance in all work and interactions.</p></div>
-   <div style="border-color:var(--amber)"><h3>Kindness</h3><p>Keep the room inclusive, friendly, and open-minded so every student's voice is valued.</p></div>
-  </div>
- </div>
-</section>
-
-<style>
-.fam{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,48px);align-items:start}
-.check{list-style:none;padding:0;margin:0}
-.check li{border-bottom:1px solid var(--rule)}
-.check label{display:flex;gap:14px;align-items:flex-start;padding:14px 4px;cursor:pointer}
-.check input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--green);flex:none}
-.check small{display:block;color:var(--mute);font-size:14.5px}
-.check a{font-weight:600}
-.prog{display:flex;align-items:center;gap:12px;margin:0 0 6px;font-weight:700}
-.prog .trk{flex:1;height:10px;border-radius:5px;background:var(--bg);overflow:hidden}
-.prog .fill{height:100%;width:0;background:var(--green);transition:width .3s}
-.contact{background:var(--ink);color:var(--bg);border-radius:18px;padding:24px}
-.contact h3{font-size:26px}
-.contact p{margin:0 0 12px}
-.contact a{color:inherit;font-weight:700}
-.contact .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.copy{min-height:36px;padding:4px 12px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;font-weight:700;font-size:14px}
-.help{margin-top:16px;border-top:1px solid color-mix(in srgb,var(--bg) 30%,transparent);padding-top:14px}
-@media(max-width:820px){.fam{grid-template-columns:1fr}}
-</style>
-<section class="band alt" id="families">
- <div class="wrap">
-  <h2>For families: getting set up</h2>
-  <p class="lede">Work through this checklist with your student during the first week. Your checkmarks are saved in this browser.</p>
-  <div class="fam">
-   <div>
-    <div class="prog"><span id="progTxt">0 of 7 done</span><div class="trk"><div class="fill" id="progFill"></div></div></div>
-    <ul class="check" id="checklist"></ul>
-   </div>
-   <aside class="contact" id="contact">
-    <h3>Contact Mr. Imrie</h3>
-    <p class="row">Email: <a href="mailto:mimrie@rjuhsd.us">mimrie@rjuhsd.us</a> <button class="copy" type="button" data-copy="mimrie@rjuhsd.us">Copy</button></p>
-    <p>Phone: (916) 786-8676 ext. 5513</p>
-    <p>Room 513, Granite Bay High School</p>
-    <div class="help">
-     <p><b>Getting extra help</b></p>
-     <p>Help is built into every class period. Students who need more should come to Grizz Time on Wednesdays, or email to set up a time before school, after school, or at lunch.</p>
-    </div>
-   </aside>
-  </div>
- </div>
-</section>
-
-<style>
-.faq{max-width:860px}
-.faq details{border-bottom:1px solid var(--rule)}
-.faq summary{cursor:pointer;padding:16px 36px 16px 0;font-weight:700;font-size:18px;list-style:none;position:relative}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:26px;font-weight:600;color:var(--mute)}
-.faq details[open] summary::after{content:"–"}
-.faq details p{margin:0 0 18px;color:var(--mute)}
-</style>
-<section class="band" id="faq">
- <div class="wrap">
-  <h2>Questions families ask</h2>
-  <div class="faq" id="faqList"></div>
  </div>
 </section>
 
@@ -463,52 +465,52 @@ const C=[
 {id:"ecs",name:"Exploring Computer Science",short:"Exploring CS",c:"var(--green)",
  blurb:"A hands-on introduction for students who are curious about how computing shapes their lives and want to become creators, not just users, of technology. Students explore problem solving, web design, JavaScript, and robotics, and discuss the social and ethical side of tech every week in Tech News Tuesday. ECS prepares students for AP CS Principles.",
  meta:[["Grades","9–11"],["Languages","Snap!, HTML/CSS, JavaScript (p5.js)"],["Pathway role","Outside the pathway"],["Dual enrollment","No"],["Prerequisite","None"]],
- unitsTitle:"Units of study",units:[["Human–computer interaction","Hardware, software, and the internet · 2 weeks"],["Problem solving","Algorithms and logic · 2 weeks"],["Intro to programming","micro:bit and p5.js · 3 weeks"],["Web design and development","HTML and CSS · 3 weeks"],["JavaScript","Programming with p5.js · 5 weeks"],["Robotics","micro:bit, Finch, and Hummingbird robots · 3 weeks"]],
+ unitsTitle:"Units of Study",units:[["Human–computer interaction","Hardware, software, and the internet · 2 weeks"],["Problem solving","Algorithms and logic · 2 weeks"],["Intro to programming","micro:bit and p5.js · 3 weeks"],["Web design and development","HTML and CSS · 3 weeks"],["JavaScript","Programming with p5.js · 5 weeks"],["Robotics","micro:bit, Finch, and Hummingbird robots · 3 weeks"]],
  weights:[["Classwork and homework",20],["Programming practice labs",30],["Projects and assessments",50]],
  late:"Late practice work is not accepted. Late projects lose 10% per day.",
- extra:{h:"What class looks like",t:"Hands-on, project-based lessons rather than lectures, built on a simple rhythm: I do (teach), we do (practice), you do (apply). When stuck, students try it themselves, check resources, then ask a partner, their team, and finally the teacher."},
+ extra:{h:"What Class Looks Like",t:"Hands-on, project-based lessons rather than lectures, built on a simple rhythm: I do (teach), we do (practice), you do (apply). When stuck, students try it themselves, check resources, then ask a partner, their team, and finally the teacher."},
  res:[["Canvas",L.canvas],["Snap!",L.snap],["p5.js",L.p5],["CodeHS",L.codehs]]},
 {id:"csp",name:"AP Computer Science Principles",short:"AP CS Principles",c:"var(--blue)",
  blurb:"Equivalent to a first-semester introductory college computer science course. Students explore the big ideas of computing (creativity, abstraction, data, algorithms, programming, the internet, and the impact of technology) while learning Python. Beyond coding, the course looks at the history of computing and where it's heading. Students finish ready for AP CS A.",
  meta:[["Grades","10–11 (9th with teacher approval)"],["Language","Python"],["Pathway role","Introductory (course 1 of 3)"],["Credit","3rd-year lab science (UC/CSU “d”) · UC Honors"],["Dual enrollment","Sac State CSC 10 · 3 units"],["Course ID","356175"]],
- unitsTitle:"Python units (Python for Everybody)",units:[["Getting started","Setting up Python and the coding environment"],["Syntax and data types","Input/output, variables, typecasting"],["Operators","Arithmetic, comparison, logical, and more"],["Strings","Indexing, slicing, and string methods"],["Lists, tuples, and sets","Creating, indexing, and modifying collections"],["Conditionals and loops","if/elif/else, while, for, range"],["Comprehensions and functions","Arguments, scope, and recursion"],["Modules and error handling","Importing, try/except/finally"],["Classes and objects","With Turtle graphics and PyGame projects"],["AP Create performance task","Students design and build their own program for the AP exam"]],
- units2Title:"Arduino units",units2:[["Outputs","LEDs, RGB LEDs, LCD, Serial Monitor"],["User inputs","Buttons, switches, potentiometers, serial input, and more"],["Environmental inputs","Sensors: temperature, photoresistor, ultrasonic, sound detection, and more"],["Outputs: motion","Motors and servos"]],
+ unitsTitle:"Python Units (Python for Everybody)",units:[["Getting started","Setting up Python and the coding environment"],["Syntax and data types","Input/output, variables, typecasting"],["Operators","Arithmetic, comparison, logical, and more"],["Strings","Indexing, slicing, and string methods"],["Lists, tuples, and sets","Creating, indexing, and modifying collections"],["Conditionals and loops","if/elif/else, while, for, range"],["Comprehensions and functions","Arguments, scope, and recursion"],["Modules and error handling","Importing, try/except/finally"],["Classes and objects","With Turtle graphics and PyGame projects"],["AP Create performance task","Students design and build their own program for the AP exam"]],
+ units2Title:"Arduino Units",units2:[["Outputs","LEDs, RGB LEDs, LCD, Serial Monitor"],["User inputs","Buttons, switches, potentiometers, serial input, and more"],["Environmental inputs","Sensors: temperature, photoresistor, ultrasonic, sound detection, and more"],["Outputs: motion","Motors and servos"]],
  units2Proj:["Climate Control System","Song Project","Security System with RFID","Autonomous Vehicle"],
  units2Note:[["Variables",""],["Data types","Integers, floats, characters, strings, arrays"],["Loops and iteration",""],["Conditionals",""],["Strings",""],["Functions",""]],
  weights:[["Practice: labs, classwork, notes",20],["Projects and assessments, including the AP Create task",80]],
  late:"Late practice work is not accepted. Late projects lose 10% per day.",
- extra:{h:"AP exam",t:"Fully digital in Bluebook. 70 multiple-choice questions (70% of the score) plus the Create performance task: program code, a video, and a Personalized Project Reference, with two written-response questions on exam day (30%)."},
+ extra:{h:"AP Exam",t:"Fully digital in Bluebook. 70 multiple-choice questions (70% of the score) plus the Create performance task: program code, a video, and a Personalized Project Reference, with two written-response questions on exam day (30%)."},
  res:[["Canvas",L.canvas],["Python for Everybody",L.py4e],["Runestone Academy",L.runestone],["CodeHS",L.codehs],["College Board: AP CSP",L.cbCSP]]},
 {id:"csa",name:"AP Computer Science A",short:"AP CS A",c:"var(--red)",
  blurb:"Equivalent to a first-semester college CS1 course. Students learn object-oriented programming in Java: problem solving, data structures, algorithms, and the ethical and social implications of computing. Techniques scale from small programs to large, complex ones.",
  meta:[["Grades","10–12"],["Language","Java"],["Pathway role","Concentrator (course 2 of 3)"],["Credit","4th-year math (UC/CSU “c”) · UC Honors"],["Dual enrollment","Sac State CSC 15 · 3 units"],["Prerequisite","AP CSP or similar, plus Algebra 2 / IM3 with a C or better"]],
- unitsTitle:"Units (CSAwesome) · approx. 90-minute class periods",units:[["Getting started and primitive types","~4–5 periods"],["Using objects","~6–7 periods"],["Boolean expressions and if statements","~5–6 periods"],["Iteration (loops)","~7–8 periods"],["Writing classes","~6–7 periods"],["Arrays","~3–4 periods"],["ArrayList","~5–6 periods"],["2D arrays","~5–6 periods"],["Inheritance","~7–8 periods"],["Recursion","~2–3 periods"],["Post test and exam prep","~6 periods"]],
+ unitsTitle:"Units (CSAwesome) · Approx. 90-Minute Class Periods",units:[["Getting started and primitive types","~4–5 periods"],["Using objects","~6–7 periods"],["Boolean expressions and if statements","~5–6 periods"],["Iteration (loops)","~7–8 periods"],["Writing classes","~6–7 periods"],["Arrays","~3–4 periods"],["ArrayList","~5–6 periods"],["2D arrays","~5–6 periods"],["Inheritance","~7–8 periods"],["Recursion","~2–3 periods"],["Post test and exam prep","~6 periods"]],
  weights:[["Classwork, homework, practice labs",20],["Projects and assessments: unit exams, midterm, final, labs",80]],
  late:"Late practice work is not accepted. Late projects lose 10% per day.",
- extra:{h:"Labs and the AP exam",t:"At least 20 hours of hands-on labs, chosen from College Board labs such as MagPie Chatbot, Picture Lab, Consumer Review, Celebrity, Steganography, and Data Lab. The AP exam is fully digital in Bluebook: 42 multiple-choice questions (55%) and 4 free-response coding questions (45%)."},
+ extra:{h:"Labs and the AP Exam",t:"At least 20 hours of hands-on labs, chosen from College Board labs such as MagPie Chatbot, Picture Lab, Consumer Review, Celebrity, Steganography, and Data Lab. The AP exam is fully digital in Bluebook: 42 multiple-choice questions (55%) and 4 free-response coding questions (45%)."},
  res:[["Canvas",L.canvas],["CSAwesome on Runestone",L.runestone],["CodeHS",L.codehs],["CodingBat (Java)",L.codingbat],["College Board: AP CSA",L.cbCSA]]},
 {id:"ib",name:"IB Computer Science SL",short:"IB CS SL",c:"var(--amber)",
  blurb:"The pathway capstone, focused on software project development. Students spend the semester building a software project that meets the needs of a target audience or client, or solves a real-world problem, such as an app, website, game, robot, Arduino, or Raspberry Pi build. They run it like an industry team using Agile and Scrum, with sprint planning, client communication, and sprint reviews, and go from an idea to a documented, working product.",
  meta:[["Focus","Software project development"],["Grades","11–12"],["Credit","IB Science credit"],["Tools","JavaScript, Node, React, or the stack the project needs"],["Pathway role","Capstone (course 3 of 3)"],["Dual enrollment","No"],["Prerequisite","AP CSP and AP CS A"]],
- unitsTitle:"How the semester runs",units:[["Project proposal","Set goals, objectives, and a client or mentor"],["Sprint cycles","Plan, build, and document progress on Trello"],["Peer, mentor, and client reviews","Regular, documented feedback"],["Midterm presentation","Show the project and process so far"],["Final presentation","A functional, well-documented product"]],
+ unitsTitle:"How the Semester Runs",units:[["Project proposal","Set goals, objectives, and a client or mentor"],["Sprint cycles","Plan, build, and document progress on Trello"],["Peer, mentor, and client reviews","Regular, documented feedback"],["Midterm presentation","Show the project and process so far"],["Final presentation","A functional, well-documented product"]],
  weights:[["Planning: proposal, goals, objectives",20],["Progress monitoring on Trello",20],["Sprint evaluations",30],["Midterm and final presentations",30]],
  late:"Projects are paced through two-week sprints; progress is documented continuously on Trello.",
- extra:{h:"Three ways to take IB CS",t:"Students may take the course without the IB exam, take the exam without being a diploma candidate, or take it as a full IB diploma candidate. Exam takers also study IB topics 1–4: system fundamentals, computer organization, networks, and computational thinking and programming, with materials on Canvas."},
+ extra:{h:"Three Ways to Take IB CS",t:"Students may take the course without the IB exam, take the exam without being a diploma candidate, or take it as a full IB diploma candidate. Exam takers also study IB topics 1–4: system fundamentals, computer organization, networks, and computational thinking and programming, with materials on Canvas."},
  res:[["Canvas",L.canvas],["IB Computer Science",L.ibcs]]},
 {id:"apn",name:"AP Networking",short:"AP Networking",c:"var(--violet)",isNew:true,
  blurb:"Ever wondered what actually happens when you connect to Wi-Fi, stream a game, or load a website? In this new AP Career Kickstart course from College Board, equivalent to a one-semester college networking course, students build, secure, and fix real networks: first their own devices, then home networks, school-sized networks, and the Internet. They work hands-on with real routers and switches and the Cisco Packet Tracer simulator, solving the same problems IT professionals handle every day.",
  meta:[["Starts","Fall 2027 · full year"],["Grades","9–12"],["Pathway role","Outside the pathway"],["UC/CSU","“g” elective (submitted for approval)"],["Recommended first","Exploring CS or AP CSP, plus Algebra 1"],["Certifications","Cisco CCST Networking, CompTIA Network+, Cisco CCNA"]],
- unitsTitle:"Units of study",units:[["Managing my connections","Troubleshoot, connect, and secure your own device · ~6 weeks"],["Managing my shared connections","Home and small-office networks: addressing, DHCP, firewalls · ~7 weeks"],["Managing many connections","School and business networks: switches, subnets, VLANs, access control · ~8 weeks"],["Managing our global connections","The Internet: OSI/TCP-IP models, the command line, routing, monitoring · ~8 weeks"],["AP review, certification, and capstone","AP exam in May, then Cisco CCST prep and a team network build · ~6 weeks"]],
+ unitsTitle:"Units of Study",units:[["Managing my connections","Troubleshoot, connect, and secure your own device · ~6 weeks"],["Managing my shared connections","Home and small-office networks: addressing, DHCP, firewalls · ~7 weeks"],["Managing many connections","School and business networks: switches, subnets, VLANs, access control · ~8 weeks"],["Managing our global connections","The Internet: OSI/TCP-IP models, the command line, routing, monitoring · ~8 weeks"],["AP review, certification, and capstone","AP exam in May, then Cisco CCST prep and a team network build · ~6 weeks"]],
  assess:["Unit tests modeled on the AP exam, with scenario questions about real network diagrams, settings, and command output","Hands-on lab practicals on physical equipment and in Packet Tracer","Scenario projects: a device recovery walkthrough, an incident report, an event network design, and a growth proposal","Team projects with individual accountability","AP practice exams, plus the Cisco CCST Networking certification exam"],
- extra:{h:"AP exam",t:"The first AP Networking exam is in May 2028. It's fully digital in Bluebook, with two sections: multiple-choice questions built on networking scenarios, and free-response questions where students analyze realistic network evidence. Qualifying scores earn college credit and the AP Networking Credential. College Board hasn't published question counts or weights yet."},
+ extra:{h:"AP Exam",t:"The first AP Networking exam is in May 2028. It's fully digital in Bluebook, with two sections: multiple-choice questions built on networking scenarios, and free-response questions where students analyze realistic network evidence. Qualifying scores earn college credit and the AP Networking Credential. College Board hasn't published question counts or weights yet."},
  res:[["College Board: AP Networking","https://apcentral.collegeboard.org/courses/ap-networking/about"],["CodeHS",L.codehs],["Cisco Networking Academy","https://www.netacad.com"]]},
 {id:"ite",name:"Information Technology Essentials",short:"Info Tech Essentials",c:"var(--black)",
  blurb:"A student-driven course where students take the driver's seat in their own technical education. Each student chooses a focus, builds a training plan, and works toward a certification or a tangible project, managed in two-week sprints like a real IT team.",
  meta:[["Grades","9–12"],["UC/CSU","“g” elective"],["Credit","10 units per term · repeatable"],["Pathway role","Outside the pathway"],["Prerequisite","None"],["Course ID","163603"]],
- unitsTitle:"Choose a focus area",units:[["Professional certifications","CompTIA Tech+, A+, Security+, or Network+"],["Development","Web (HTML, CSS, JavaScript, PHP, Ruby) or software (Python, C++, Java)"],["Hardware and engineering","SparkFun, Arduino, and robotics (EV3, VEX)"],["Design and emerging tech","3D modeling and printing, Google Educator/Trainer"],["Sprints 1–10","Daily Trello documentation and sprint evaluations every other Friday"]],
+ unitsTitle:"Choose a Focus Area",units:[["Professional certifications","CompTIA Tech+, A+, Security+, or Network+"],["Development","Web (HTML, CSS, JavaScript, PHP, Ruby) or software (Python, C++, Java)"],["Hardware and engineering","SparkFun, Arduino, and robotics (EV3, VEX)"],["Design and emerging tech","3D modeling and printing, Google Educator/Trainer"],["Sprints 1–10","Daily Trello documentation and sprint evaluations every other Friday"]],
  weights:[["Planning: proposal, goals, objectives",20],["Progress monitoring on Trello",20],["Sprint evaluations",30],["Midterm and final presentations",30]],
  late:"Work is paced in two-week sprints with evaluations every other Friday.",
- extra:{h:"Skills students build",t:"Beyond the technical topic, students learn to manage long projects in sprints, document their thinking and troubleshooting, and adjust goals when they hit roadblocks, the same habits used on professional IT teams."},
+ extra:{h:"Skills Students Build",t:"Beyond the technical topic, students learn to manage long projects in sprints, document their thinking and troubleshooting, and adjust goals when they hit roadblocks, the same habits used on professional IT teams."},
  res:[["Canvas",L.canvas]]}
 ];
 
@@ -522,9 +524,9 @@ function show(id,focus){
  panel.setAttribute("aria-labelledby","tab-"+c.id);
  panel.innerHTML=`<div id="pIntro"><div class="phead"><h3 style="font-size:clamp(26px,3.4vw,36px);margin:0">${esc(c.name)}</h3><button class="btn ghost" type="button" data-tour-course="${c.id}">Tour this course</button></div><p>${esc(c.blurb)}</p>
  <dl class="meta">${c.meta.map(m=>`<div><dt>${esc(m[0])}</dt><dd>${esc(m[1])}</dd></div>`).join("")}</dl></div>
- <div class="cols"><div id="pUnits"><h3>${esc(c.unitsTitle)}</h3><ol class="units">${c.units.map(u=>`<li><b>${esc(u[0])}</b><small>${esc(u[1])}</small></li>`).join("")}</ol>${c.units2?`<h3 style="margin-top:22px">${esc(c.units2Title)}</h3><ol class="units">${c.units2.map(u=>`<li><b>${esc(u[0])}</b><small>${esc(u[1])}</small></li>`).join("")}</ol>${c.units2Note?`<div class="box"><h4>Coding concepts covered in the Arduino units</h4><ul>${c.units2Note.map(x=>`<li><b>${esc(x[0])}</b>${x[1]?": "+esc(x[1]):""}</li>`).join("")}</ul></div>`:""}${c.units2Proj?`<div class="box"><h4>Arduino projects</h4><ol style="padding-left:20px;margin:0">${c.units2Proj.map(x=>`<li><b>${esc(x)}</b></li>`).join("")}</ol></div>`:""}`:""}</div>
-<div id="pGrade">${c.weights?`<h3>How grades are weighted</h3>`+c.weights.map(w=>`<div class="wbar"><div class="lab"><span>${esc(w[0])}</span><b>${w[1]}%</b></div><div class="trk"><div class="fill" style="width:${w[1]}%"></div></div></div>`).join(""):`<h3>How learning is assessed</h3><ul style="padding-left:20px;margin:0">${c.assess.map(a=>`<li style="margin-bottom:6px">${esc(a)}</li>`).join("")}</ul>`}
- ${c.late?`<div class="box"><h4>Late work</h4><p>${esc(c.late)}</p></div>`:""}
+ <div class="cols"><div id="pUnits"><h3>${esc(c.unitsTitle)}</h3><ol class="units">${c.units.map(u=>`<li><b>${esc(u[0])}</b><small>${esc(u[1])}</small></li>`).join("")}</ol>${c.units2?`<h3 style="margin-top:22px">${esc(c.units2Title)}</h3><ol class="units">${c.units2.map(u=>`<li><b>${esc(u[0])}</b><small>${esc(u[1])}</small></li>`).join("")}</ol><div class="pair">${c.units2Note?`<div class="box"><h4>Coding Concepts Covered in the Arduino Units</h4><ul>${c.units2Note.map(x=>`<li><b>${esc(x[0])}</b>${x[1]?": "+esc(x[1]):""}</li>`).join("")}</ul></div>`:""}${c.units2Proj?`<div class="box"><h4>Arduino Projects</h4><ol style="padding-left:20px;margin:0">${c.units2Proj.map(x=>`<li><b>${esc(x)}</b></li>`).join("")}</ol></div>`:""}</div>`:""}</div>
+<div id="pGrade">${c.weights?`<h3>How Grades Are Weighted</h3>`+c.weights.map(w=>`<div class="wbar"><div class="lab"><span>${esc(w[0])}</span><b>${w[1]}%</b></div><div class="trk"><div class="fill" style="width:${w[1]}%"></div></div></div>`).join(""):`<h3>How Learning Is Assessed</h3><ul style="padding-left:20px;margin:0">${c.assess.map(a=>`<li style="margin-bottom:6px">${esc(a)}</li>`).join("")}</ul>`}
+ ${c.late?`<div class="box"><h4>Late Work</h4><p>${esc(c.late)}</p></div>`:""}
  <div class="box"><h4>${esc(c.extra.h)}</h4><p>${esc(c.extra.t)}</p></div>
  <div class="box"><h4>Resources</h4><div class="links">${c.res.map(r=>`<a href="${r[1]}" target="_blank" rel="noopener">${esc(r[0])}</a>`).join("")}</div></div></div></div>`;
  try{localStorage.setItem("gbcs-course",c.id)}catch(e){}
@@ -572,7 +574,7 @@ document.getElementById("finderForm").addEventListener("change",()=>{
  if(!g||!x||!goal){out.innerHTML=`<p class="empty">${[!g&&"grade",!x&&"experience",!goal&&"what sounds fun"].filter(Boolean).join(", ").replace(/^./,m=>m.toUpperCase())} still needed.</p>`;return}
  const [id,why]=rec(g,x,goal),c=C.find(z=>z.id===id);
  out.style.borderColor=c.c;
- out.innerHTML=`<div class="lineTag" style="color:${c.c}"><span class="dot"></span><span style="color:var(--mute)">Recommended start</span></div><h3>${esc(c.name)}</h3><p>${esc(why)}</p><ul>${c.meta.slice(0,3).map(m=>`<li><b>${esc(m[0])}:</b> ${esc(m[1])}</li>`).join("")}</ul><div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn" type="button" id="seeCourse">See the full course</button><button class="btn ghost" type="button" data-tour-course="${id}">Tour this course</button></div>`;
+ out.innerHTML=`<div class="lineTag" style="color:${c.c}"><span class="dot"></span><span style="color:var(--mute)">Recommended Start</span></div><h3>${esc(c.name)}</h3><p>${esc(why)}</p><ul>${c.meta.slice(0,3).map(m=>`<li><b>${esc(m[0])}:</b> ${esc(m[1])}</li>`).join("")}</ul><div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn" type="button" id="seeCourse">See the full course</button><button class="btn ghost" type="button" data-tour-course="${id}">Tour this course</button></div>`;
  document.getElementById("seeCourse").onclick=()=>goCourse(id);
 });
 
@@ -595,33 +597,32 @@ const AP_ID={csp:1,csa:1};
 const TOURS={
  overview:()=>[
   ["#intro","Welcome to GBHS Computer Science","This site replaces the Back to School Night presentation. This overview shows where everything lives. Use Next, or your arrow keys."],
-  ["#topnav","Jump anywhere","The menu at the top goes straight to any section. On a phone, swipe the menu sideways to see more."],
-  ["#pathway","The program map","The blue line is the three-course CTE pathway, taken in order. The short lines below it are stand-alone courses, including AP Networking, new in 2027–28. Red tags show which courses earn Sac State units. Tap a station to open that course."],
-  ["#pathway-rules","Pathway rules","The pathway is AP CS Principles, then AP CS A, then IB CS SL. Exploring CS, AP Networking, and Info Tech Essentials sit outside it."],
+  ["#topnav","Jump Anywhere","The menu at the top goes straight to any section. On a phone, swipe the menu sideways to see more."],
+  ["#pathway","The Program Map","The blue line is the three-course CTE pathway, taken in order. The short lines below it are stand-alone courses, including AP Networking, new in 2027–28. Red tags show which courses earn Sac State units. Tap a station to open that course."],
+  ["#pathway-rules","Pathway Rules","The pathway is AP CS Principles, then AP CS A, then IB CS SL. Exploring CS, AP Networking, and Info Tech Essentials sit outside it."],
   ["#courses","Course Explorer","Pick a course to see what students learn unit by unit, how grades are weighted, and the main resources. Each course also has its own short tour."],
-  ["#finder","Course finder","Not sure where to start? Answer three questions and get a recommendation with the reason behind it."],
-  ["#college","College credit","Students in AP CSP and AP CS A can earn 3 Sacramento State units for each course. Here are the four steps."],
-  ["#ap","AP exams","Exam format for both AP courses and how GBHS students have scored over the years."],
-  ["#policies","Class policies","Grading scale, retakes, late work, absences, phones, academic honesty, and what counts as acceptable AI use."],
-  ["#families","Family checklist","Work through these first-week steps together, including setting up a Canvas Parent Observer account. Checkmarks are saved on this device."],
-  ["#contact","Questions? Reach out","Email Mr. Imrie any time, and remember Grizz Time on Wednesdays for extra help. Thanks for taking the tour!"]],
+  ["#college","College Credit","Students in AP CSP and AP CS A can earn 3 Sacramento State units for each course. Here are the four steps."],
+  ["#ap","AP Exams","Exam format for both AP courses and how GBHS students have scored over the years."],
+  ["#policies","Class Policies","Grading scale, retakes, late work, absences, phones, academic honesty, and what counts as acceptable AI use."],
+  ["#families","Family Checklist","Work through these first-week steps together, including setting up a Canvas Parent Observer account. Checkmarks are saved on this device."],
+  ["#contact","Questions? Reach Out","Email Mr. Imrie any time, and remember Grizz Time on Wednesdays for extra help."],
+  ["#finder","Course Finder","Last stop: not sure where to start? Answer three questions here and get a recommendation with the reason behind it. Thanks for taking the tour!"]],
  choose:()=>[
-  ["#pathway","Let's find your course","Start with the map. The blue line is the three-course pathway; the courses below it can be taken on their own. Each line shows the grades it's open to."],
-  ["#pathway-rules","How the pathway works","If you want the full CTE pathway, it starts with AP CS Principles. Exploring CS is a friendly first step for 9th graders, and AP Networking and Info Tech Essentials are great if you're drawn to IT."],
-  ["#finderForm","Answer three questions","Pick your grade next year, your coding experience, and what sounds fun. Your recommendation appears on the right. Try it now, then press Next.",()=>setTimeout(()=>{const f=document.querySelector('#finder input');f&&f.focus({preventScroll:true})},500),"side"],
-  ["#finderOut","Your recommendation","Here's where your suggested course shows up, with the reason. Use “Tour this course” for a closer look, or keep going for credit and contact info."],
-  ["#college","Earning college credit","AP CS Principles and AP CS A each earn 3 Sacramento State units with a B or better. Keep this in mind when planning your years."],
-  ["#contact","Still deciding?","Email Mr. Imrie with questions about which course fits. He's happy to help you plan."]],
+  ["#pathway","Let's Find Your Course","Start with the map. The blue line is the three-course pathway; the courses below it can be taken on their own. Each line shows the grades it's open to."],
+  ["#pathway-rules","How the Pathway Works","If you want the full CTE pathway, it starts with AP CS Principles. Exploring CS is a friendly first step, and AP Networking and Info Tech Essentials are great if you're drawn to IT."],
+  ["#college","Earning College Credit","AP CS Principles and AP CS A each earn 3 Sacramento State units with a B or better. Keep this in mind when planning your years."],
+  ["#finderForm","Answer Three Questions","Pick your grade next year, your coding experience, and what sounds fun. Your recommendation appears on the right. Try it now, then press Next.",()=>setTimeout(()=>{const f=document.querySelector('#finder input');f&&f.focus({preventScroll:true})},500),"side"],
+  ["#finderOut","Your Recommendation","Here's your suggested course and the reason. Use “Tour this course” for a closer look. Still deciding? Email Mr. Imrie at mimrie@rjuhsd.us; he's happy to help you plan."]],
  course:id=>{
   const c=C.find(x=>x.id===id),pre=()=>show(id),st=[
-  ["#pIntro",c.name+" at a glance",`Here's the course page for ${c.name}: what it's about, who it's for, and what credit it earns.`,pre],
-  ["#pUnits","What students learn",`${c.unitsTitle}. This is the order the year runs in.`,pre],
-  ["#pGrade",c.weights?"How grades work":"How learning is assessed",c.weights?"Grades are weighted by category. Below the weights you'll find the late-work rule, key course details, and resources.":"Students show what they know through AP-style tests, hands-on labs, and projects. The AP exam details are below.",pre]];
-  if(DE[id])st.push(["#college","Earn Sac State units",`With a B or better, ${c.short} earns 3 Sacramento State units (${DE[id]}). Here's how to sign up.`]);
-  if(AP_ID[id])st.push(["#ap","AP exam results",`See the ${c.short} exam format and how GBHS students have scored each year.`]);
-  st.push(["#policies","Class policies","Grading scale, retakes, absences, phones, academic honesty, and AI use apply to all of Mr. Imrie's classes."],
-   ["#families","First-week checklist","Families: set up a Canvas Parent Observer account and work through these steps together."],
-   ["#contact","Questions? Reach out",`Email Mr. Imrie any time with questions about ${c.short}. Thanks for taking the tour!`]);
+  ["#pIntro",c.name+" at a Glance",`Here's the course page for ${c.name}: what it's about, who it's for, and what credit it earns.`,pre],
+  ["#pUnits","What Students Learn",`${c.unitsTitle}. This is the order the year runs in.`,pre],
+  ["#pGrade",c.weights?"How Grades Work":"How Learning Is Assessed",c.weights?"Grades are weighted by category. Below the weights you'll find the late-work rule, key course details, and resources.":"Students show what they know through AP-style tests, hands-on labs, and projects. The AP exam details are below.",pre]];
+  if(DE[id])st.push(["#college","Earn Sac State Units",`With a B or better, ${c.short} earns 3 Sacramento State units (${DE[id]}). Here's how to sign up.`]);
+  if(AP_ID[id])st.push(["#ap","AP Exam Results",`See the ${c.short} exam format and how GBHS students have scored each year.`]);
+  st.push(["#policies","Class Policies","Grading scale, retakes, absences, phones, academic honesty, and AI use apply to all of Mr. Imrie's classes."],
+   ["#families","First-Week Checklist","Families: set up a Canvas Parent Observer account and work through these steps together."],
+   ["#contact","Questions? Reach Out",`Email Mr. Imrie any time with questions about ${c.short}. Thanks for taking the tour!`]);
   return st}
 };
 let T=[];
@@ -662,9 +663,9 @@ const MENU=`<p style="color:var(--mute)">Choose the tour that fits what you need
  <button class="opt" type="button" data-k="choose"><b>Help me choose a course</b><span>For students still exploring their options</span></button>`;
 function showMenu(sub){
  stopAuto();tour.classList.add("menu");
- if(sub==="pick"){document.getElementById("tTitle").textContent="Which course?";
+ if(sub==="pick"){document.getElementById("tTitle").textContent="Which Course?";
   menu.innerHTML=`<div class="cgrid">${C.map(c=>`<button class="cbtn" type="button" data-c="${c.id}" style="--c:${c.c}"><i></i>${esc(c.short)}</button>`).join("")}</div><button class="tx" type="button" data-k="menu">Back to tour options</button>`}
- else{document.getElementById("tTitle").textContent="Take a guided tour";menu.innerHTML=MENU}
+ else{document.getElementById("tTitle").textContent="Take a Guided Tour";menu.innerHTML=MENU}
  setTimeout(()=>{place();const f=menu.querySelector("button");f&&f.focus()},20);
 }
 menu.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
