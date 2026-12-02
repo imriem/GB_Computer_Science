@@ -665,16 +665,16 @@ const MENU=`<p style="color:var(--mute)">Choose the tour that fits what you need
  <button class="opt" type="button" data-k="pick"><b>Explore one course</b><span>Just the course your student is taking or considering</span></button>
  <button class="opt" type="button" data-k="overview"><b>Overview of the whole program</b><span>The pathway, every course, college credit, and policies · about 3 minutes</span></button>
  <button class="opt" type="button" data-k="choose"><b>Help me choose a course</b><span>For students still exploring their options</span></button>`;
-const SKIP=`<button class="tx" type="button" data-k="skip">No thanks, I'll explore on my own</button>`;
+const SKIP=`<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px"><button class="tx" type="button" data-k="skip">No thanks, I'll explore on my own</button><label style="display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mute);cursor:pointer"><input type="checkbox" id="noPrompt" style="width:18px;height:18px;accent-color:var(--blue)">Don't show this again</label></div>`;
 function showMenu(sub){
  stopAuto();tour.classList.add("menu");
  if(sub==="pick"){document.getElementById("tTitle").textContent="Which Course?";
   menu.innerHTML=`<div class="cgrid">${C.map(c=>`<button class="cbtn" type="button" data-c="${c.id}" style="--c:${c.c}"><i></i>${esc(c.short)}</button>`).join("")}</div>${AUTO()}<button class="tx" type="button" data-k="menu">Back to tour options</button>`}
- else if(sub==="welcome"){document.getElementById("tTitle").textContent="Welcome! Want a Quick Tour?";menu.innerHTML=MENU.replace("Choose the tour that fits what you need.","This site replaces Back to School Night. Pick a tour and we'll walk you through it.")+AUTO()+SKIP}
+ else if(sub==="welcome"){document.getElementById("tTitle").textContent="Welcome! Want a Quick Tour?";menu.innerHTML=MENU.replace("Choose the tour that fits what you need.","This site replaces Back to School Night. Pick a tour and we'll walk you through it.")+AUTO()+SKIP;try{document.getElementById("noPrompt").checked=localStorage.getItem("gbcs-noprompt")==="1"}catch(e){}}
  else{document.getElementById("tTitle").textContent="Take a Guided Tour";menu.innerHTML=MENU+AUTO()}
  setTimeout(()=>{place();const f=menu.querySelector("button");f&&f.focus()},20);
 }
-menu.addEventListener("change",e=>{if(e.target.id==="autoChk")autoWanted=e.target.checked});
+menu.addEventListener("change",e=>{if(e.target.id==="autoChk")autoWanted=e.target.checked;if(e.target.id==="noPrompt"){try{e.target.checked?localStorage.setItem("gbcs-noprompt","1"):localStorage.removeItem("gbcs-noprompt")}catch(_){}}});
 menu.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
  if(b.dataset.k==="skip")return closeTour();
  if(b.dataset.c)return startTour("course",b.dataset.c);
@@ -692,10 +692,10 @@ document.getElementById("tExit").onclick=closeTour;
 document.getElementById("tMenuBtn").onclick=()=>showMenu();
 function startAuto(){stopAuto();document.getElementById("tPlay").textContent="Pause";kick();timer=setInterval(()=>{if(ti>=T.length-1){stopAuto();return}step(ti+1);kick()},9000)}
 document.getElementById("tPlay").onclick=()=>{if(timer){stopAuto();return}startAuto()};
-/* welcome prompt: first visit in this browser, or any visit with #tour in the address */
-{let seen=false;try{seen=localStorage.getItem("gbcs-welcomed")==="1"}catch(e){}
- const force=location.hash==="#tour";
- if(!seen||force)setTimeout(()=>{if(!tour.classList.contains("on")){openTour(null,null,"welcome");try{localStorage.setItem("gbcs-welcomed","1")}catch(e){}}},900)}
+/* welcome prompt: every visit, unless the visitor chose "don't show again" or linked to a specific section */
+{let off=false;try{off=localStorage.getItem("gbcs-noprompt")==="1"}catch(e){}
+ const h=location.hash,force=h==="#tour",deep=h&&h!=="#tour"&&h!=="#home";
+ if(force||(!off&&!deep))setTimeout(()=>{if(!tour.classList.contains("on"))openTour(null,null,"welcome")},800)}
 addEventListener("keydown",e=>{if(!tour.classList.contains("on"))return;if(e.key==="Escape")closeTour();
  const inMenu=tour.classList.contains("menu"),typing=e.target.matches&&e.target.matches("input");
  if(!inMenu&&!typing&&e.key==="ArrowRight"){e.preventDefault();document.getElementById("tNext").click()}
